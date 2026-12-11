@@ -1,0 +1,62 @@
+.choice {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-md);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.12s ease;
+  touch-action: manipulation;
+}
+
+.marker {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c-primary-tint);
+  color: var(--c-primary-ink);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+}
+
+.selected {
+  border-color: var(--c-primary);
+  background: var(--c-primary-tint);
+}
+
+.selected .marker {
+  background: var(--c-primary-gradient);
+  color: var(--c-on-primary);
+}
+
+.choice:active {
+  transform: scale(0.985);
+}
+
+.choice:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .choice:hover {
+    border-color: var(--c-primary-soft);
+  }
+}

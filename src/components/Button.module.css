@@ -1,0 +1,67 @@
+.button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  min-width: 44px;
+  padding: 0 var(--s-5);
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease, background-color 0.12s ease;
+  touch-action: manipulation;
+}
+
+.primary {
+  background: var(--c-primary-gradient);
+  color: var(--c-on-primary);
+  box-shadow: var(--shadow-cta);
+}
+
+.primary:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.secondary {
+  background: var(--c-surface);
+  color: var(--c-primary-ink);
+  border: 2px solid var(--c-primary-soft);
+}
+
+.secondary:active {
+  transform: scale(0.99);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--c-ink-soft);
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  font-size: 1.0625rem;
+}
+
+.block {
+  width: 100%;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    filter: brightness(1.06);
+  }
+  .secondary:hover {
+    background: var(--c-primary-tint);
+  }
+  .ghost:hover {
+    color: var(--c-ink);
+    background: rgba(2, 120, 184, 0.08);
+  }
+}

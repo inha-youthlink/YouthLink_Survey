@@ -54,4 +54,5 @@ desktop.ini
 
 # Agent tooling (local state)
 .omc/
+.playwright-mcp/
 .claude/settings.local.json

@@ -1,0 +1,112 @@
+:root {
+  /* YouthLink 서비스(http://3.38.99.249/) 톤에 맞춘 sky 계열 팔레트 */
+  --c-bg: #f0f9ff;
+  --c-bg-gradient: linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 45%, #ffffff 100%);
+  --c-surface: #ffffff;
+  --c-ink: #0f172a;
+  --c-ink-soft: #475569;
+  --c-primary: #0278b8;
+  --c-primary-dark: #036597;
+  --c-primary-gradient: linear-gradient(135deg, #0278b8 0%, #036597 100%);
+  --c-primary-ink: #036597;
+  --c-on-primary: #ffffff;
+  --c-primary-tint: #e0f2fe;
+  --c-primary-soft: #bae6fd;
+  --c-accent: linear-gradient(90deg, #7dd3fc 0%, #0278b8 100%);
+  --c-line: #d4e6f3;
+  --c-focus: #f97316;
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --shadow: 0 2px 0 rgba(3, 101, 151, 0.05), 0 10px 28px rgba(2, 120, 184, 0.1);
+  --shadow-cta: 0 6px 16px rgba(2, 120, 184, 0.28);
+  /* 둥근 글꼴: 제목·버튼·강조 = Jua, 본문 = Gowun Dodum (모두 @fontsource로 자체 호스팅) */
+  --font: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    'Noto Sans KR', sans-serif;
+  --font-display: 'Jua', 'Gowun Dodum', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  background-image: var(--c-bg-gradient);
+  background-attachment: fixed;
+  color: var(--c-ink);
+  font-family: var(--font);
+  font-synthesis-weight: none;
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--s-5) + env(safe-area-inset-top)) calc(var(--s-4) + env(safe-area-inset-right))
+    calc(var(--s-5) + env(safe-area-inset-bottom)) calc(var(--s-4) + env(safe-area-inset-left));
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+h1:focus {
+  outline: none;
+}
+
+h1:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 4px;
+  border-radius: var(--s-2);
+}
+
+button {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

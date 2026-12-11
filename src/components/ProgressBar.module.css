@@ -1,0 +1,28 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--c-primary-tint);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--c-primary-gradient);
+  transition: width 0.25s ease;
+}
+
+.text {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  color: var(--c-primary-ink);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,108 @@
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-5);
+  text-align: center;
+}
+
+/* 캐릭터 5종 배너 — 가운데가 살짝 크고 높은 아치형 배치 */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-inline: calc(var(--s-2) * -1);
+}
+
+.slot {
+  position: relative;
+  flex: 0 1 auto;
+  width: clamp(56px, 18vw, 76px);
+  margin-inline: -4px;
+}
+
+.slot:nth-child(2),
+.slot:nth-child(4) {
+  width: clamp(62px, 20vw, 84px);
+  margin-bottom: 10px;
+}
+
+.slot:nth-child(3) {
+  width: clamp(72px, 23vw, 96px);
+  margin-bottom: 16px;
+  z-index: 1;
+}
+
+.char {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.title {
+  font-size: 2.125rem;
+  line-height: 1.3;
+  color: var(--c-ink);
+}
+
+.intro {
+  color: var(--c-ink-soft);
+  font-size: 1.0625rem;
+  /* copy.ts의 \n을 줄바꿈으로 표시 */
+  white-space: pre-line;
+  /* 좁은 화면에서 한 단어만 다음 줄로 떨어지지 않도록 */
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.meta {
+  align-self: center;
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-surface);
+  border: 2px solid var(--c-primary-soft);
+  border-radius: 999px;
+  color: var(--c-primary-ink);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+}
+
+.cta {
+  margin-top: var(--s-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1) 한 마리씩 차례로 통통 등장 */
+  .slot {
+    animation: pop-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  }
+
+  /* 2) 등장 후 서로 다른 박자로 살랑살랑 */
+  .char {
+    animation: bob 2.8s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.55s);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+}
